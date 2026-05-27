@@ -1,7 +1,6 @@
-﻿using CashFlow.Domain.Entities;
+using CashFlow.Domain.Entities;
 using CashFlow.Domain.Interfaces;
 using CashFlow.Infra.Data.Settings;
-using MongoDB.Bson;
 using MongoDB.Driver;
 
 namespace CashFlow.Infra.Data.Repository
@@ -14,8 +13,10 @@ namespace CashFlow.Infra.Data.Repository
 
         public async Task<IEnumerable<Transaction>> GetAllToday()
         {
-            var filter = Builders<Transaction>.Filter.Gte(doc => doc.CreatedAt, new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day)) &
-                         Builders<Transaction>.Filter.Lt(doc => doc.CreatedAt, new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 23, 59, 59));
+            var startOfDay = DateTime.Today;
+            var endOfDay = startOfDay.AddDays(1);
+            var filter = Builders<Transaction>.Filter.Gte(doc => doc.CreatedAt, startOfDay) &
+                         Builders<Transaction>.Filter.Lt(doc => doc.CreatedAt, endOfDay);
 
             return await base.FilterBy(filter);
         }

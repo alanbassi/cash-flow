@@ -1,10 +1,9 @@
-﻿using CashFlow.Domain.Commands;
 using CashFlow.Domain.Entities;
 using CashFlow.Domain.Interfaces;
 using FluentValidation.Results;
-using MediatR;
+using NetDevPack.SimpleMediator;
 
-namespace Equinox.Domain.Commands
+namespace CashFlow.Domain.Commands
 {
     public class TransactionCommandHandler : IRequestHandler<RegisterNewTransactionCommand, ValidationResult>
     {
@@ -20,7 +19,7 @@ namespace Equinox.Domain.Commands
             var transaction = new Transaction()
             {
                 Amount = message.Amount,
-                Type= message.Type,
+                Type = message.Type,
                 Category = message.Category,
                 Title = message.Title
             };

@@ -6,9 +6,9 @@ namespace CashFlow.Application.ViewModels
 {
     public class TransactionViewModel
     {
-        public string Title { get; set; }
+        public string Title { get; set; } = string.Empty;
 
-        public string Category { get; set; }
+        public string Category { get; set; } = string.Empty;
 
         public decimal Amount { get; set; }
 

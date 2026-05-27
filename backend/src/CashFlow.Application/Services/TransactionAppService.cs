@@ -1,20 +1,19 @@
-﻿using AutoMapper;
 using CashFlow.Application.Interfaces;
+using CashFlow.Application.Mappings;
 using CashFlow.Application.ViewModels;
-using CashFlow.Domain.Commands;
 using CashFlow.Domain.Interfaces;
 using FluentValidation.Results;
-using NetDevPack.Mediator;
+using NetDevPack.SimpleMediator;
 
 namespace CashFlow.Application.Services
 {
     public class TransactionAppService : ITransactionAppService
     {
-        private readonly IMapper _mapper;
-        private readonly IMediatorHandler _mediator;
+        private readonly ITransactionMapper _mapper;
+        private readonly IMediator _mediator;
         private readonly ITransactionRepository _transactionRepository;
 
-        public TransactionAppService(IMapper mapper, IMediatorHandler mediator, ITransactionRepository transactionRepository)
+        public TransactionAppService(ITransactionMapper mapper, IMediator mediator, ITransactionRepository transactionRepository)
         {
             _mapper = mapper;
             _mediator = mediator;
@@ -23,13 +22,13 @@ namespace CashFlow.Application.Services
 
         public async Task<IEnumerable<TransactionViewModel>> GetAllToday()
         {
-            return _mapper.Map<IEnumerable<TransactionViewModel>>(await _transactionRepository.GetAllToday());
+            return _mapper.ToViewModels(await _transactionRepository.GetAllToday());
         }
 
         public async Task<ValidationResult> Add(TransactionViewModel transactionViewModel)
         {
-            var registerCommand = _mapper.Map<RegisterNewTransactionCommand>(transactionViewModel);
-            return await _mediator.SendCommand(registerCommand);
+            var registerCommand = _mapper.ToRegisterNewTransactionCommand(transactionViewModel);
+            return await _mediator.Send(registerCommand);
         }
     }
 }
