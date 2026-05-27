@@ -1,9 +1,8 @@
-﻿using CashFlow.Domain.Attributes;
+using CashFlow.Domain.Attributes;
 using CashFlow.Domain.Entities;
 using CashFlow.Domain.Interfaces;
 using CashFlow.Infra.Data.Settings;
 using MongoDB.Driver;
-using System.Linq.Expressions;
 
 namespace CashFlow.Infra.Data.Repository
 {
@@ -19,10 +18,14 @@ namespace CashFlow.Infra.Data.Repository
 
         private protected string GetCollectionName(Type documentType)
         {
-            return ((BsonCollectionAttribute)documentType.GetCustomAttributes(
+            var collectionAttribute = documentType.GetCustomAttributes(
                     typeof(BsonCollectionAttribute),
                     true)
-                .FirstOrDefault())?.CollectionName;
+                .OfType<BsonCollectionAttribute>()
+                .FirstOrDefault();
+
+            return collectionAttribute?.CollectionName
+                ?? throw new InvalidOperationException($"Missing {nameof(BsonCollectionAttribute)} on {documentType.Name}.");
         }
 
         public async Task Add(TEntity entity)

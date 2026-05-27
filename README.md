@@ -1,19 +1,27 @@
-## Desenho da Solução
+## Solution Design
 ![](https://raw.githubusercontent.com/alanbassi/cash-flow/main/Architecture.drawio.png)
 
-## Subindo a aplicação com Docker Compose
-Para subir a aplicação é necessário ter o Docker e o Docker Compose instalado na máquina.
+## Running the Application with Docker Compose
+To run the application, Docker and Docker Compose must be installed on your machine.
 
-Na pasta raíz do projeto execute o seguinte comando: docker compose up -d
+From the project root folder, run:
 
-## Sobre o projeto
+```bash
+docker compose up -d
+```
+
+## About the Project
 ### Frontend
 
-Como base para o frontend utilizei um projeto [React](https://github.com/luiizsilverio/dtmoney) com licença MIT para uso. Precisei realizar algumas alterações afim de manter a Linguagem Ubíqua da solução e também realizar as integrações com a API.
+The frontend is based on a [React project](https://github.com/luiizsilverio/dtmoney) licensed under MIT. Some changes were made to preserve the solution's ubiquitous language and to integrate it with the API.
 
 ### Backend
 
-Na parte do backend criei uma estrutura do zero feita em .Net 6 (Última versão LTS) afim de atender o desafio. Utilizei algumas tecnologias/boas práticas como AutoMapper, MediatR, Singleton, Swagger, Repository Pattern, MongoDB (NoSQL), CQS, SOLID, Clean Code e Clean Architecture.
+The backend was built from scratch and updated to .NET 10. It uses custom mapping, NetDevPack.SimpleMediator, Singleton, Swagger, Repository Pattern, MongoDB (NoSQL), CQRS, SOLID, Clean Code, and Clean Architecture practices.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## Screenshots
 ![](https://raw.githubusercontent.com/alanbassi/cash-flow/main/frontend/public/screen1.png)

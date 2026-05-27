@@ -1,17 +1,15 @@
-﻿using CashFlow.Application.Interfaces;
+using CashFlow.Application.Interfaces;
+using CashFlow.Application.Mappings;
 using CashFlow.Application.Services;
 using CashFlow.Domain.Commands;
 using CashFlow.Domain.Interfaces;
-using CashFlow.Infra.CrossCutting.Bus;
 using CashFlow.Infra.Data.Repository;
 using CashFlow.Infra.Data.Settings;
-using Equinox.Domain.Commands;
 using FluentValidation.Results;
-using MediatR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using NetDevPack.Mediator;
+using NetDevPack.SimpleMediator;
 
 namespace CashFlow.Infra.CrossCutting.IoC
 {
@@ -26,9 +24,10 @@ namespace CashFlow.Infra.CrossCutting.IoC
                 serviceProvider.GetRequiredService<IOptions<MongoDbSettings>>().Value);
 
             // Domain Bus (Mediator)
-            services.AddScoped<IMediatorHandler, InMemoryBus>();
+            services.AddScoped<IMediator, Mediator>();
 
             // Application
+            services.AddScoped<ITransactionMapper, TransactionMapper>();
             services.AddScoped<ITransactionAppService, TransactionAppService>();
 
             // Domain - Commands

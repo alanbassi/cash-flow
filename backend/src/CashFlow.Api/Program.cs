@@ -1,5 +1,4 @@
 using CashFlow.Api.Configurations;
-using MediatR;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,12 +15,6 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddSwaggerGen();
-
-// AutoMapper Settings
-builder.Services.AddAutoMapperConfiguration();
-
-// Adding MediatR for Domain Events and Notifications
-builder.Services.AddMediatR(AppDomain.CurrentDomain.GetAssemblies());
 
 // .NET Native DI Abstraction
 builder.Services.AddDependencyInjectionConfiguration(builder.Configuration);
